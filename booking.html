@@ -197,28 +197,42 @@ main{padding:8.2rem var(--pad) 6rem;max-width:1360px;margin:0 auto}
 
 /* ---------- custom inquiry ---------- */
 .inquiry-band{
-  margin-top:3rem;padding:1.8rem 1.9rem;border:1px dashed rgba(28,26,21,.28);
-  background:var(--bg2);display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;
+  margin-top:3.5rem;padding:2.4rem 2.2rem;border:1px solid var(--line);
+  background:var(--bg2);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:2.5rem;align-items:start;
+  position:relative;
 }
-.inquiry-band h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.35rem;letter-spacing:-.01em}
-.inquiry-band p{margin-top:.45rem;max-width:62ch;color:var(--dim);font-size:.88rem;line-height:1.6}
-.inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1rem;min-width:min(100%,520px)}
+.inquiry-band::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--rust)}
+.inquiry-kicker{font-size:.66rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.inquiry-band h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.9rem;letter-spacing:-.02em;line-height:1.1;margin-top:.5rem}
+.inquiry-band p{margin-top:.8rem;max-width:46ch;color:var(--dim);font-size:.9rem;line-height:1.65}
+.inquiry-points{list-style:none;margin-top:1.3rem;display:grid;gap:.55rem;padding:0}
+.inquiry-points li{font-size:.8rem;color:var(--ink);display:flex;gap:.6rem;align-items:center}
+.inquiry-points li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rust);flex:none}
+.inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .inquiry-field{display:flex;flex-direction:column;gap:.4rem}
 .inquiry-field label{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.inquiry-field input{
-  width:100%;border:1px solid var(--line);background:var(--mat);font-family:inherit;
-  font-size:.88rem;color:var(--ink);padding:.72rem .8rem;outline:none;transition:border-color .2s,box-shadow .2s;
+.inquiry-field input,.inquiry-field select,.inquiry-field textarea{
+  width:100%;border:1px solid var(--line);background:var(--mat);font-family:inherit;border-radius:0;
+  font-size:.9rem;color:var(--ink);padding:.8rem .9rem;outline:none;transition:border-color .2s,box-shadow .2s;
 }
-.inquiry-field input:focus{border-color:var(--rust);box-shadow:0 0 0 2px rgba(164,34,47,.12)}
+.inquiry-field textarea{resize:vertical;min-height:120px;line-height:1.5}
+.inquiry-field input:focus,.inquiry-field select:focus,.inquiry-field textarea:focus{border-color:var(--rust);box-shadow:0 0 0 3px rgba(164,34,47,.12)}
 .inquiry-field.full{grid-column:1 / -1}
+.inquiry-field.invalid input,.inquiry-field.invalid select,.inquiry-field.invalid textarea{border-color:var(--rust)}
 .inquiry-submit{
-  grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;
-  padding:.78rem 1.15rem;border:1px solid var(--rust);border-radius:999px;background:var(--rust);color:#fff;
-  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+  grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  padding:.95rem 1.6rem;border:1px solid var(--rust);border-radius:999px;background:var(--rust);color:#fff;
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
   transition:background .25s,border-color .25s,transform .25s var(--ease);
 }
 .inquiry-submit:hover{background:#8a1c27;border-color:#8a1c27;transform:translateY(-1px)}
-.inquiry-note{grid-column:1 / -1;font-size:.76rem;color:var(--dim)}
+.inquiry-submit:disabled{opacity:.6;cursor:wait;transform:none}
+.inquiry-note{grid-column:1 / -1;font-size:.78rem;color:var(--dim)}
+.inquiry-success{display:none;grid-column:1 / -1;padding:1.4rem;border:1px solid var(--line);background:var(--mat);text-align:center}
+.inquiry-success h4{font-family:'Fraunces',serif;font-weight:500;font-size:1.3rem}
+.inquiry-success p{margin:.5rem auto 0;font-size:.86rem}
+.inquiry-form.sent > :not(.inquiry-success){display:none}
+.inquiry-form.sent .inquiry-success{display:block}
 
 /* ---------- footer ---------- */
 footer{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.4rem;padding:3rem var(--pad) calc(3rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg)}
@@ -246,7 +260,7 @@ footer nav a:hover{opacity:1}
   .pricing-grid{grid-template-columns:1fr}
   .form-row,.dt-row{grid-template-columns:1fr}
   .time-grid{grid-template-columns:repeat(2,1fr)}
-  .inquiry-band{flex-direction:column}
+  .inquiry-band{grid-template-columns:1fr;padding:1.8rem 1.3rem;gap:1.6rem}
   .inquiry-form{grid-template-columns:1fr}
   header nav{gap:1rem;font-size:.7rem}
   footer{flex-direction:column;align-items:flex-start;padding-top:2.4rem}
@@ -559,28 +573,70 @@ footer nav a:hover{opacity:1}
 
   <section class="inquiry-band" aria-label="Custom booking inquiry">
     <div>
+      <span class="inquiry-kicker">Custom Inquiry</span>
       <h3>Need something custom?</h3>
-      <p>If these packages don’t align with your vision, send a custom inquiry and share the details of what you need — timeline, concept, location, and budget.</p>
+      <p>If these packages don’t align with your vision, tell me what you have in mind — concept, timeline, location, and budget — and I’ll get back to you personally.</p>
+      <ul class="inquiry-points">
+        <li>Events, brand &amp; commercial work</li>
+        <li>Multi-location or all-day shoots</li>
+        <li>Personal reply from Ty</li>
+      </ul>
     </div>
-    <form class="inquiry-form" id="customInquiryForm" onsubmit="return false">
+    <form class="inquiry-form" id="customInquiryForm" onsubmit="return false" novalidate>
       <div class="inquiry-field">
         <label for="inqName">Full name *</label>
-        <input type="text" id="inqName" placeholder="Full name" required />
+        <input type="text" id="inqName" placeholder="Full name" autocomplete="name" required />
       </div>
       <div class="inquiry-field">
         <label for="inqEmail">Email address *</label>
-        <input type="email" id="inqEmail" placeholder="you@example.com" required />
+        <input type="email" id="inqEmail" placeholder="you@example.com" autocomplete="email" required />
       </div>
       <div class="inquiry-field">
         <label for="inqPhone">Phone number *</label>
-        <input type="tel" id="inqPhone" placeholder="+1 555 555 5555" required />
+        <input type="tel" id="inqPhone" placeholder="+1 555 555 5555" autocomplete="tel" required />
       </div>
       <div class="inquiry-field">
-        <label for="inqType">Inquiry type or budget *</label>
-        <input type="text" id="inqType" placeholder="e.g. Portrait session, event, commercial work" required />
+        <label for="inqKind">Type of shoot *</label>
+        <select id="inqKind" required>
+          <option value="">Select one…</option>
+          <option>Portrait session</option>
+          <option>Event coverage</option>
+          <option>Brand / commercial</option>
+          <option>Graduation</option>
+          <option>Concert / music</option>
+          <option>Other</option>
+        </select>
       </div>
-      <button class="inquiry-submit" type="submit">Send inquiry</button>
-  <p class="inquiry-note" id="inquiryNote">This sends directly to <b>tytookit1@gmail.com</b>.</p>
+      <div class="inquiry-field">
+        <label for="inqBudget">Budget *</label>
+        <select id="inqBudget" required>
+          <option value="">Select a range…</option>
+          <option>Under $300</option>
+          <option>$300 – $600</option>
+          <option>$600 – $1,000</option>
+          <option>$1,000 – $2,500</option>
+          <option>$2,500+</option>
+          <option>Not sure yet</option>
+        </select>
+      </div>
+      <div class="inquiry-field">
+        <label for="inqDate">Preferred date / timeline</label>
+        <input type="text" id="inqDate" placeholder="e.g. Late January, flexible" />
+      </div>
+      <div class="inquiry-field">
+        <label for="inqLocation">Location</label>
+        <input type="text" id="inqLocation" placeholder="City or venue" />
+      </div>
+      <div class="inquiry-field full">
+        <label for="inqDetails">Tell me about your vision *</label>
+        <textarea id="inqDetails" placeholder="Concept, mood, references, number of people, anything that helps…" required></textarea>
+      </div>
+      <button class="inquiry-submit" type="submit" id="inqSubmit">Send inquiry →</button>
+      <p class="inquiry-note" id="inquiryNote">Sent straight to Ty — expect a reply within 48 hours.</p>
+      <div class="inquiry-success" id="inqSuccess" role="status">
+        <h4>Inquiry sent ✓</h4>
+        <p>Thanks! Ty will follow up soon by email or phone.</p>
+      </div>
     </form>
   </section>
 </main>
@@ -881,54 +937,64 @@ footer nav a:hover{opacity:1}
   const inquiryForm = document.getElementById('customInquiryForm');
   if (inquiryForm){
     inquiryForm.addEventListener('submit', ()=>{
-      const name = document.getElementById('inqName').value.trim();
-      const email = document.getElementById('inqEmail').value.trim();
-      const phone = document.getElementById('inqPhone').value.trim();
-      const type = document.getElementById('inqType').value.trim();
+      const v = id => document.getElementById(id).value.trim();
+      const name=v('inqName'), email=v('inqEmail'), phone=v('inqPhone'), kind=v('inqKind'),
+            budget=v('inqBudget'), when=v('inqDate'), where=v('inqLocation'), details=v('inqDetails');
       const note = document.getElementById('inquiryNote');
+      const btn = document.getElementById('inqSubmit');
 
-      if (!name || !email || !phone || !type){
-        note.textContent = 'Please fill out all required inquiry fields first.';
+      inquiryForm.querySelectorAll('.inquiry-field').forEach(f=>f.classList.remove('invalid'));
+      let bad = false;
+      [['inqName',name],['inqEmail',email],['inqPhone',phone],['inqKind',kind],['inqBudget',budget],['inqDetails',details]].forEach(([id,val])=>{
+        if (!val){ document.getElementById(id).closest('.inquiry-field').classList.add('invalid'); bad = true; }
+      });
+      if (!bad && !/^\S+@\S+\.\S+$/.test(email)){
+        document.getElementById('inqEmail').closest('.inquiry-field').classList.add('invalid'); bad = true;
+      }
+      if (bad){
+        note.textContent = 'Please complete the highlighted fields.';
         note.style.color = 'var(--rust)';
         return;
       }
 
+      const summary = `Shoot: ${kind} | Budget: ${budget} | Timeline: ${when||'—'} | Location: ${where||'—'} | Details: ${details}`;
       const inquiryParams = {
         to_email: NOTIFY_EMAIL,
         inq_name: name,
         inq_email: email,
         inq_phone: phone,
-        inq_type: type
+        inq_type: summary,
+        inq_kind: kind,
+        inq_budget: budget,
+        inq_date: when,
+        inq_location: where,
+        inq_details: details
       };
 
-      if (!window.emailjs || EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY' || EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID') {
+      const mailto = ()=>{
         const subject = encodeURIComponent('Custom Booking Inquiry');
-        const body = encodeURIComponent(
-`Full name: ${name}\nEmail: ${email}\nPhone: ${phone}\nInquiry type / budget: ${type}\n\nHi Ty,\nI am interested in a custom booking option not listed in the packages.`
-        );
+        const body = encodeURIComponent(`Full name: ${name}\nEmail: ${email}\nPhone: ${phone}\nShoot type: ${kind}\nBudget: ${budget}\nTimeline: ${when}\nLocation: ${where}\n\nVision:\n${details}`);
         window.location.href = `mailto:tytookit1@gmail.com?subject=${subject}&body=${body}`;
-        return;
-      }
+      };
 
+      if (!window.emailjs || EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY' || EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID') { mailto(); return; }
+
+      btn.disabled = true; btn.textContent = 'Sending…';
       note.textContent = 'Sending inquiry…';
       note.style.color = 'var(--dim)';
 
       emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_INQUIRY_TEMPLATE_ID, inquiryParams)
         .then(()=>{
-          note.textContent = 'Inquiry sent! Ty will follow up soon.';
-          note.style.color = 'var(--ink)';
           inquiryForm.reset();
+          inquiryForm.classList.add('sent');
         })
         .catch((err)=>{
           console.error('EmailJS custom inquiry send failed:', err);
           note.textContent = 'Could not send right now — opening your email app instead.';
           note.style.color = 'var(--rust)';
-          const subject = encodeURIComponent('Custom Booking Inquiry');
-          const body = encodeURIComponent(
-`Full name: ${name}\nEmail: ${email}\nPhone: ${phone}\nInquiry type / budget: ${type}\n\nHi Ty,\nI am interested in a custom booking option not listed in the packages.`
-          );
-          window.location.href = `mailto:tytookit1@gmail.com?subject=${subject}&body=${body}`;
-        });
+          mailto();
+        })
+        .finally(()=>{ btn.disabled = false; btn.textContent = 'Send inquiry →'; });
     });
   }
 </script>
