@@ -195,6 +195,31 @@ main{padding:8.2rem var(--pad) 6rem;max-width:1360px;margin:0 auto}
 .sum-total .v{font-family:'Fraunces',serif;font-weight:300;font-size:1.9rem;letter-spacing:-.03em;color:#fff}
 .summary-note{padding:.9rem 1.3rem 1.1rem;font-size:.72rem;line-height:1.55;color:var(--dim)}
 
+/* ---------- custom inquiry ---------- */
+.inquiry-band{
+  margin-top:3rem;padding:1.8rem 1.9rem;border:1px dashed rgba(28,26,21,.28);
+  background:var(--bg2);display:flex;justify-content:space-between;align-items:flex-start;gap:1.5rem;
+}
+.inquiry-band h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.35rem;letter-spacing:-.01em}
+.inquiry-band p{margin-top:.45rem;max-width:62ch;color:var(--dim);font-size:.88rem;line-height:1.6}
+.inquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1rem;min-width:min(100%,520px)}
+.inquiry-field{display:flex;flex-direction:column;gap:.4rem}
+.inquiry-field label{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.inquiry-field input{
+  width:100%;border:1px solid var(--line);background:var(--mat);font-family:inherit;
+  font-size:.88rem;color:var(--ink);padding:.72rem .8rem;outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.inquiry-field input:focus{border-color:var(--rust);box-shadow:0 0 0 2px rgba(164,34,47,.12)}
+.inquiry-field.full{grid-column:1 / -1}
+.inquiry-submit{
+  grid-column:1 / -1;justify-self:start;display:inline-flex;align-items:center;justify-content:center;
+  padding:.78rem 1.15rem;border:1px solid var(--rust);border-radius:999px;background:var(--rust);color:#fff;
+  font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;
+  transition:background .25s,border-color .25s,transform .25s var(--ease);
+}
+.inquiry-submit:hover{background:#8a1c27;border-color:#8a1c27;transform:translateY(-1px)}
+.inquiry-note{grid-column:1 / -1;font-size:.76rem;color:var(--dim)}
+
 /* ---------- footer ---------- */
 footer{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1.4rem;padding:3rem var(--pad) calc(3rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg)}
 footer .big{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,6vw,4.4rem);line-height:1;letter-spacing:-.03em}
@@ -221,6 +246,8 @@ footer nav a:hover{opacity:1}
   .pricing-grid{grid-template-columns:1fr}
   .form-row,.dt-row{grid-template-columns:1fr}
   .time-grid{grid-template-columns:repeat(2,1fr)}
+  .inquiry-band{flex-direction:column}
+  .inquiry-form{grid-template-columns:1fr}
   header nav{gap:1rem;font-size:.7rem}
   footer{flex-direction:column;align-items:flex-start;padding-top:2.4rem}
   footer nav{gap:1rem 1.2rem;width:100%}
@@ -529,6 +556,33 @@ footer nav a:hover{opacity:1}
       <p class="summary-note">A deposit confirms your session. Remaining balance is due on the day of the shoot.</p>
     </aside>
   </div>
+
+  <section class="inquiry-band" aria-label="Custom booking inquiry">
+    <div>
+      <h3>Need something custom?</h3>
+      <p>If these packages don’t align with your vision, send a custom inquiry and share the details of what you need — timeline, concept, location, and budget.</p>
+    </div>
+    <form class="inquiry-form" id="customInquiryForm" onsubmit="return false">
+      <div class="inquiry-field">
+        <label for="inqName">Full name *</label>
+        <input type="text" id="inqName" placeholder="Full name" required />
+      </div>
+      <div class="inquiry-field">
+        <label for="inqEmail">Email address *</label>
+        <input type="email" id="inqEmail" placeholder="you@example.com" required />
+      </div>
+      <div class="inquiry-field">
+        <label for="inqPhone">Phone number *</label>
+        <input type="tel" id="inqPhone" placeholder="+1 555 555 5555" required />
+      </div>
+      <div class="inquiry-field">
+        <label for="inqType">Inquiry type or budget *</label>
+        <input type="text" id="inqType" placeholder="e.g. Portrait session, event, commercial work" required />
+      </div>
+      <button class="inquiry-submit" type="submit">Send inquiry</button>
+  <p class="inquiry-note" id="inquiryNote">This sends directly to <b>tytookit1@gmail.com</b>.</p>
+    </form>
+  </section>
 </main>
 
 <footer>
@@ -759,9 +813,10 @@ footer nav a:hover{opacity:1}
   //      (from_name, from_email, instagram, package, date, time, location, message) → gives you a TEMPLATE_ID.
   //   3. Grab your "Public Key" from Account → General.
   //   4. Paste all three into the constants below.
-  const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
-  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
-  const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+  const EMAILJS_PUBLIC_KEY  = 'XotqQE1uZbP5oOWCH';
+  const EMAILJS_SERVICE_ID  = 'service_eoua748';
+  const EMAILJS_TEMPLATE_ID = 'template_isejj3d';
+  const EMAILJS_INQUIRY_TEMPLATE_ID = 'template_ogawres';
   const NOTIFY_EMAIL = 'tytookit1@gmail.com';
 
   if (window.emailjs && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
@@ -821,6 +876,61 @@ footer nav a:hover{opacity:1}
       if (field) field.classList.remove('invalid');
     });
   });
+
+  // ---- Custom inquiry (outside package flow) ----
+  const inquiryForm = document.getElementById('customInquiryForm');
+  if (inquiryForm){
+    inquiryForm.addEventListener('submit', ()=>{
+      const name = document.getElementById('inqName').value.trim();
+      const email = document.getElementById('inqEmail').value.trim();
+      const phone = document.getElementById('inqPhone').value.trim();
+      const type = document.getElementById('inqType').value.trim();
+      const note = document.getElementById('inquiryNote');
+
+      if (!name || !email || !phone || !type){
+        note.textContent = 'Please fill out all required inquiry fields first.';
+        note.style.color = 'var(--rust)';
+        return;
+      }
+
+      const inquiryParams = {
+        to_email: NOTIFY_EMAIL,
+        inq_name: name,
+        inq_email: email,
+        inq_phone: phone,
+        inq_type: type
+      };
+
+      if (!window.emailjs || EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY' || EMAILJS_SERVICE_ID === 'YOUR_SERVICE_ID') {
+        const subject = encodeURIComponent('Custom Booking Inquiry');
+        const body = encodeURIComponent(
+`Full name: ${name}\nEmail: ${email}\nPhone: ${phone}\nInquiry type / budget: ${type}\n\nHi Ty,\nI am interested in a custom booking option not listed in the packages.`
+        );
+        window.location.href = `mailto:tytookit1@gmail.com?subject=${subject}&body=${body}`;
+        return;
+      }
+
+      note.textContent = 'Sending inquiry…';
+      note.style.color = 'var(--dim)';
+
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_INQUIRY_TEMPLATE_ID, inquiryParams)
+        .then(()=>{
+          note.textContent = 'Inquiry sent! Ty will follow up soon.';
+          note.style.color = 'var(--ink)';
+          inquiryForm.reset();
+        })
+        .catch((err)=>{
+          console.error('EmailJS custom inquiry send failed:', err);
+          note.textContent = 'Could not send right now — opening your email app instead.';
+          note.style.color = 'var(--rust)';
+          const subject = encodeURIComponent('Custom Booking Inquiry');
+          const body = encodeURIComponent(
+`Full name: ${name}\nEmail: ${email}\nPhone: ${phone}\nInquiry type / budget: ${type}\n\nHi Ty,\nI am interested in a custom booking option not listed in the packages.`
+          );
+          window.location.href = `mailto:tytookit1@gmail.com?subject=${subject}&body=${body}`;
+        });
+    });
+  }
 </script>
 </body>
 </html>
