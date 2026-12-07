@@ -205,6 +205,54 @@ document.getElementById("enter-gallery-button")?.addEventListener("click", (even
 });
 
 // ---------------------------------------------------------------------------
+// Hover sound for the Enter button (synthesized, no audio file needed)
+// ---------------------------------------------------------------------------
+let hoverAudioCtx = null;
+let lastHoverSound = 0;
+
+function playHoverSound() {
+  const now = performance.now();
+  if (now - lastHoverSound < 250) return;
+  lastHoverSound = now;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    hoverAudioCtx = hoverAudioCtx || new AC();
+    const ctx = hoverAudioCtx;
+    if (ctx.state === "suspended") ctx.resume();
+    const t = ctx.currentTime;
+
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, t);
+    master.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+    master.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+    master.connect(ctx.destination);
+
+    [[523.25, 0], [783.99, 0.07], [1046.5, 0.14]].forEach(([freq, delay]) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, t + delay);
+      g.gain.setValueAtTime(0.0001, t + delay);
+      g.gain.exponentialRampToValueAtTime(0.8, t + delay + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + delay + 0.5);
+      osc.connect(g).connect(master);
+      osc.start(t + delay);
+      osc.stop(t + delay + 0.55);
+    });
+  } catch (e) {
+    /* audio unavailable — ignore */
+  }
+}
+
+["enter-gallery-button", "enter-btn"].forEach((id) => {
+  document.getElementById(id)?.addEventListener("pointerenter", (e) => {
+    if (e.pointerType === "touch") return;
+    playHoverSound();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Resize + render loop
 // ---------------------------------------------------------------------------
 window.addEventListener("resize", () => {
